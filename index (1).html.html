@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dantta — Multi-Speciality Dental Clinic, Bokaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0A0F14;
+    --surface:#101820;
+    --surface-2:#16212B;
+    --teal:#3FE0C8;
+    --teal-deep:#0E7C74;
+    --gold:#CDA855;
+    --pearl:#F4F7F6;
+    --text-dim:#9FB2B0;
+    --radius:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--night);
+    color:var(--pearl);
+    font-family:'Manrope', sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:0.2px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 26px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:3.5px; text-transform:uppercase;
+    color:var(--teal); font-weight:700; display:flex; align-items:center; gap:12px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
+
+  /* ---------- AMBIENT SPARKLE PARTICLES ---------- */
+  .sparkles{position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;}
+  .spark{
+    position:absolute; bottom:-14px; border-radius:50%;
+    background:radial-gradient(circle, var(--teal), transparent 70%);
+    opacity:0; animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    12%{ opacity:0.5; }
+    88%{ opacity:0.3; }
+    100%{ transform:translateY(-108vh) translateX(var(--drift,20px)); opacity:0; }
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+  .reveal-stagger.visible > *{opacity:1; transform:translateY(0) scale(1);}
+  .reveal-stagger > *{opacity:0; transform:translateY(24px) scale(0.97); transition:opacity .7s ease, transform .7s ease;}
+  .reveal-stagger.visible > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.visible > *:nth-child(2){transition-delay:.14s;}
+  .reveal-stagger.visible > *:nth-child(3){transition-delay:.23s;}
+  .reveal-stagger.visible > *:nth-child(4){transition-delay:.32s;}
+  .reveal-stagger.visible > *:nth-child(5){transition-delay:.41s;}
+  .reveal-stagger.visible > *:nth-child(6){transition-delay:.5s;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 26px;
+    background:linear-gradient(to bottom, rgba(10,15,20,0.9), transparent);
+    transition:background .3s ease, padding .3s ease, backdrop-filter .3s ease;
+  }
+  .topbar.scrolled{
+    background:rgba(10,15,20,0.88); backdrop-filter:blur(14px);
+    padding:14px 26px; border-bottom:1px solid rgba(63,224,200,0.15);
+  }
+  .brand{font-family:'Fraunces', serif; font-size:24px; letter-spacing:1.5px; font-weight:700; color:var(--pearl); display:flex; align-items:center; gap:10px;}
+  .brand .dot{width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 12px var(--teal);}
+  .reserve-btn{
+    border:1px solid var(--gold); color:var(--gold); padding:10px 22px;
+    font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+    border-radius:3px;
+  }
+  .reserve-btn:hover{background:var(--gold); color:var(--night); transform:translateY(-2px);}
+
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{
+    font-size:12.5px; letter-spacing:0.8px; text-transform:uppercase; font-weight:600;
+    color:var(--text-dim); position:relative; padding:4px 0; transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:100%; bottom:-2px; height:1px; background:var(--teal);
+    transition:right .25s ease;
+  }
+  .nav-links a:hover{color:var(--pearl);}
+  .nav-links a:hover::after{right:0;}
+  .nav-right{display:flex; align-items:center; gap:30px;}
+  .nav-toggle{
+    display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; z-index:110;
+  }
+  .nav-toggle span{width:24px; height:1.5px; background:var(--pearl); transition:transform .3s ease, opacity .3s ease;}
+  .mobile-menu{
+    position:fixed; inset:0; z-index:99; background:rgba(10,15,20,0.98); backdrop-filter:blur(18px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
+    opacity:0; pointer-events:none; transition:opacity .35s ease;
+  }
+  .mobile-menu.open{opacity:1; pointer-events:auto;}
+  .mobile-menu a{font-family:'Fraunces'; font-size:26px; color:var(--pearl);}
+  .mobile-menu a:hover{color:var(--teal);}
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:160px 24px 100px;
+  }
+  .hero-bg{position:absolute; inset:0; z-index:0;}
+  .hero-photo{
+    position:absolute; inset:0;
+    background-image:url('https://images.unsplash.com/photo-1722586663955-2f96a4c1f255?fm=jpg&q=80&w=2400&auto=format&fit=crop');
+    background-size:cover; background-position:center 30%;
+    filter:saturate(0.55) brightness(0.5) contrast(1.05);
+    transform:scale(1.06);
+  }
+  .hero-photo::after{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,15,20,0.55) 0%, rgba(10,15,20,0.75) 55%, var(--night) 100%),
+      radial-gradient(circle at 50% 35%, rgba(63,224,200,0.16), transparent 60%);
+  }
+  .aura{
+    position:absolute; border-radius:50%; filter:blur(70px); opacity:0.5;
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+  .aura.a1{width:520px; height:520px; background:radial-gradient(circle, var(--teal-deep), transparent 70%); top:-140px; left:-120px; animation-duration:22s;}
+  .aura.a2{width:460px; height:460px; background:radial-gradient(circle, rgba(205,168,85,0.55), transparent 70%); bottom:-160px; right:-100px; animation-duration:26s; animation-delay:-6s;}
+  .aura.a3{width:380px; height:380px; background:radial-gradient(circle, rgba(63,224,200,0.35), transparent 70%); top:40%; left:50%; transform:translate(-50%,-50%); animation-duration:20s; animation-delay:-3s;}
+  @keyframes drift{
+    0%{ transform:translate(0,0) scale(1); }
+    100%{ transform:translate(40px,-30px) scale(1.12); }
+  }
+  .grid-overlay{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(159,178,176,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(159,178,176,0.06) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 90%);
+  }
+
+  .hero-content{position:relative; z-index:5; max-width:760px;}
+  .hero-icon{
+    width:110px; height:110px; margin:0 auto 30px; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .hero-icon .ring{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(63,224,200,0.35);}
+  .hero-icon .ring.r2{inset:-16px; border-color:rgba(205,168,85,0.25); animation:spin 24s linear infinite;}
+  .hero-icon .ring.r3{inset:14px; border-color:rgba(63,224,200,0.2); animation:spin 16s linear infinite reverse;}
+  @keyframes spin{ from{transform:rotate(0);} to{transform:rotate(360deg);} }
+  .hero-icon .ring.r2::before, .hero-icon .ring.r2::after{
+    content:""; position:absolute; width:5px; height:5px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold);
+  }
+  .hero-icon .ring.r2::before{top:-2.5px; left:50%; margin-left:-2.5px;}
+  .hero-icon .ring.r2::after{bottom:-2.5px; left:50%; margin-left:-2.5px;}
+  .hero-icon svg{width:52px; height:52px; position:relative; z-index:2; filter:drop-shadow(0 0 14px rgba(63,224,200,0.5));}
+
+  .hero h1{
+    font-size:clamp(42px, 7.5vw, 78px); color:var(--pearl); line-height:1.05;
+    text-shadow:0 6px 40px rgba(0,0,0,0.5);
+  }
+  .hero h1 em{
+    font-style:italic; background:linear-gradient(120deg, var(--teal), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    max-width:520px; margin:26px auto 0; font-size:16px; color:var(--text-dim); line-height:1.85; font-weight:300;
+  }
+  .hero-cta{display:flex; gap:16px; justify-content:center; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    padding:16px 30px; font-size:12px; letter-spacing:2.2px; text-transform:uppercase; font-weight:700;
+    cursor:pointer; display:inline-flex; align-items:center; gap:10px; transition:transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+    border-radius:4px;
+  }
+  .btn-solid{background:linear-gradient(120deg, var(--teal), var(--teal-deep)); color:#052420; border:1px solid var(--teal);}
+  .btn-solid:hover{box-shadow:0 12px 32px -8px rgba(63,224,200,0.55); transform:translateY(-2px);}
+  .btn-outline{background:transparent; color:var(--pearl); border:1px solid rgba(244,247,246,0.3);}
+  .btn-outline:hover{transform:translateY(-2px); border-color:var(--gold); color:var(--gold);}
+
+  .trust-row{
+    display:flex; gap:36px; justify-content:center; margin-top:56px; flex-wrap:wrap;
+    padding-top:30px; border-top:1px solid rgba(159,178,176,0.15);
+  }
+  .trust-item{text-align:center;}
+  .trust-item b{font-family:'Fraunces'; font-size:26px; color:var(--teal); display:block;}
+  .trust-item span{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+
+  /* ---------- Marquee ticker ---------- */
+  .ticker{
+    position:relative; z-index:3; border-top:1px solid rgba(63,224,200,0.15); border-bottom:1px solid rgba(63,224,200,0.15);
+    padding:16px 0; overflow:hidden; white-space:nowrap; background:var(--surface);
+  }
+  .ticker-track{display:inline-block; animation:scroll 22s linear infinite; font-family:'Fraunces'; font-size:18px; font-weight:600; letter-spacing:0.5px;}
+  .ticker-track span{color:var(--text-dim);}
+  .ticker-track em{font-style:normal; color:var(--gold); margin:0 20px;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding:110px 0; position:relative;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 60px;}
+  .section-head .eyebrow{justify-content:center;}
+  .section-head h2{font-size:clamp(32px,5vw,48px);}
+  .section-head p{color:var(--text-dim); margin-top:16px; line-height:1.8; font-size:15px;}
+  .section.alt{background:var(--surface);}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .about-visual{
+    position:relative; height:460px; border-radius:var(--radius); overflow:hidden;
+    border:1px solid rgba(63,224,200,0.18);
+  }
+  .about-visual img{
+    width:100%; height:100%; object-fit:cover; object-position:center 40%;
+    filter:saturate(0.72) brightness(0.82) contrast(1.05);
+    transform:scale(1.03);
+  }
+  .about-visual::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:
+      linear-gradient(160deg, rgba(14,124,116,0.28), rgba(10,15,20,0.55) 65%),
+      linear-gradient(0deg, rgba(10,15,20,0.75), transparent 45%);
+  }
+  .about-badge{
+    position:absolute; z-index:2; left:24px; bottom:24px;
+    display:flex; align-items:center; gap:14px;
+    padding:14px 20px; border-radius:8px;
+    background:rgba(16,24,32,0.72); backdrop-filter:blur(10px);
+    border:1px solid rgba(63,224,200,0.3);
+  }
+  .about-badge svg{width:30px; height:30px; flex:none;}
+  .about-badge b{font-family:'Fraunces'; font-size:15px; color:var(--pearl); display:block; line-height:1.3;}
+  .about-badge span{font-size:10.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+  .about-stat-float{
+    position:absolute; z-index:2; top:24px; right:24px;
+    padding:14px 20px; border-radius:8px; text-align:center;
+    background:rgba(16,24,32,0.72); backdrop-filter:blur(10px);
+    border:1px solid rgba(205,168,85,0.35);
+  }
+  .about-stat-float b{font-family:'Fraunces'; font-size:26px; color:var(--gold); display:block;}
+  .about-stat-float span{font-size:9.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+  .about-text h2{font-size:clamp(28px,4vw,40px); margin-bottom:20px;}
+  .about-text p{color:var(--text-dim); line-height:1.9; margin-bottom:16px; font-size:15px;}
+  .about-stats{display:flex; gap:32px; margin-top:32px; flex-wrap:wrap;}
+  .about-stat b{font-family:'Fraunces'; font-size:28px; color:var(--gold); display:block;}
+  .about-stat span{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+
+  /* Services */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .svc-item{
+    position:relative; border-radius:var(--radius); overflow:hidden; padding:42px 26px 32px;
+    border:1px solid rgba(63,224,200,0.15); background:var(--surface);
+    text-align:center; transition:transform .35s ease, border-color .35s ease, background .35s ease;
+  }
+  .svc-item::before{
+    content:""; position:absolute; inset:0; opacity:0;
+    background:radial-gradient(circle at 50% 25%, rgba(63,224,200,0.18), transparent 60%);
+    transition:opacity .4s ease;
+  }
+  .svc-item:hover{transform:translateY(-6px); border-color:rgba(63,224,200,0.5); background:var(--surface-2);}
+  .svc-item:hover::before{opacity:1;}
+  .svc-badge{
+    position:relative; width:96px; height:96px; margin:0 auto 24px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(63,224,200,0.4);
+    background:radial-gradient(circle, rgba(63,224,200,0.1), transparent 70%);
+    transition:transform .5s ease, border-color .4s ease;
+  }
+  .svc-item:hover .svc-badge{transform:rotate(-8deg) scale(1.06); border-color:var(--teal);}
+  .svc-badge svg{width:44px; height:44px; position:relative; z-index:2;}
+  .svc-item .svc-text{position:relative; z-index:2;}
+  .svc-item h3{font-size:20px; margin-bottom:10px; color:var(--pearl);}
+  .svc-item p{font-size:13px; color:var(--text-dim); line-height:1.7;}
+
+  /* Doctor */
+  .doc-card{
+    display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:center;
+    border:1px solid rgba(205,168,85,0.25); border-radius:var(--radius); padding:44px;
+    background:linear-gradient(160deg, var(--surface), var(--surface-2));
+  }
+  .doc-avatar{
+    width:180px; height:180px; border-radius:50%; margin:0 auto;
+    background:radial-gradient(circle at 35% 30%, rgba(63,224,200,0.3), var(--surface-2) 70%);
+    border:2px solid rgba(205,168,85,0.4);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces'; font-size:52px; color:var(--gold);
+  }
+  .doc-info .eyebrow{justify-content:flex-start;}
+  .doc-info h3{font-size:30px; margin-bottom:8px;}
+  .doc-info .cred{color:var(--teal); font-size:13px; font-weight:600; letter-spacing:0.5px; margin-bottom:16px;}
+  .doc-info p{color:var(--text-dim); line-height:1.8; font-size:14px;}
+
+  /* Process */
+  .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .process-step{text-align:center; position:relative;}
+  .process-step .num{
+    width:52px; height:52px; margin:0 auto 20px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces'; font-size:20px; color:var(--gold);
+  }
+  .process-step h3{font-size:17px; margin-bottom:10px;}
+  .process-step p{font-size:13px; color:var(--text-dim); line-height:1.7;}
+
+  /* Clinic gallery (original illustration tiles — no stock photos) */
+  .clinic-gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .clinic-tile{
+    position:relative; aspect-ratio:3/4; border-radius:var(--radius); overflow:hidden;
+    border:1px solid rgba(63,224,200,0.18); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:14px;
+    padding:20px; text-align:center; transition:transform .4s ease, border-color .4s ease;
+  }
+  .clinic-tile.icon-tile{justify-content:center;}
+  .clinic-tile.icon-tile:nth-child(2){background:radial-gradient(circle at 70% 30%, rgba(205,168,85,0.22), transparent 60%), linear-gradient(200deg, var(--surface-2), var(--night));}
+  .clinic-tile.icon-tile:nth-child(4){background:radial-gradient(circle at 70% 70%, rgba(205,168,85,0.18), transparent 60%), linear-gradient(200deg, var(--surface), var(--night));}
+  .clinic-tile:hover{transform:translateY(-6px); border-color:rgba(63,224,200,0.5);}
+  .clinic-tile svg{width:58px; height:58px; opacity:0.92; position:relative; z-index:2;}
+  .clinic-tile span{font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--text-dim); font-weight:600; position:relative; z-index:2;}
+  .clinic-tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(0.6) brightness(0.62); transition:transform .5s ease, filter .5s ease;}
+  .clinic-tile:hover img{transform:scale(1.08); filter:saturate(0.75) brightness(0.7);}
+  .clinic-tile.photo-tile::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(0deg, rgba(10,15,20,0.88) 10%, rgba(10,15,20,0.15) 65%, rgba(63,224,200,0.12) 100%);
+  }
+  .clinic-tile.photo-tile svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));}
+  .gallery-note{text-align:center; margin-top:24px; font-size:12px; color:var(--text-dim); font-style:italic;}
+
+  /* Booking */
+  .book-panel{
+    border:1px solid rgba(63,224,200,0.22); border-radius:var(--radius); background:var(--surface);
+    padding:44px; max-width:920px; margin:0 auto;
+  }
+  .date-tabs{display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; margin-bottom:30px;}
+  .date-tab{
+    flex:none; min-width:76px; text-align:center; padding:12px 10px; border-radius:8px; cursor:pointer;
+    border:1px solid rgba(159,178,176,0.2); transition:border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .date-tab .dow{font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--text-dim);}
+  .date-tab .dnum{font-family:'Fraunces'; font-size:20px; margin-top:4px; color:var(--pearl);}
+  .date-tab:hover{transform:translateY(-2px);}
+  .date-tab.active{border-color:var(--teal); background:rgba(63,224,200,0.1);}
+  .date-tab.active .dnum{color:var(--teal);}
+  .slot-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:8px;}
+  .slot-btn{
+    padding:13px 8px; text-align:center; border-radius:6px; font-size:13px; font-weight:600;
+    border:1px solid rgba(63,224,200,0.3); color:var(--pearl); cursor:pointer;
+    background:rgba(63,224,200,0.04); transition:all .2s ease;
+  }
+  .slot-btn:hover{border-color:var(--teal); background:rgba(63,224,200,0.14); transform:translateY(-2px);}
+  .slot-btn.booked{
+    border-color:rgba(159,178,176,0.15); color:var(--text-dim); background:transparent;
+    cursor:not-allowed; text-decoration:line-through; opacity:0.5;
+  }
+  .slot-btn.booked:hover{transform:none;}
+  .slot-btn.selected{background:var(--teal); color:#052420; border-color:var(--teal);}
+  .slot-legend{display:flex; gap:22px; justify-content:center; margin:22px 0 0; font-size:12px; color:var(--text-dim);}
+  .slot-legend span{display:inline-flex; align-items:center; gap:7px;}
+  .legend-dot{width:9px; height:9px; border-radius:2px; display:inline-block;}
+  .legend-dot.free{background:rgba(63,224,200,0.5); border:1px solid var(--teal);}
+  .legend-dot.taken{background:transparent; border:1px solid rgba(159,178,176,0.3);}
+  .closed-note{text-align:center; padding:40px 0; color:var(--text-dim);}
+
+  .book-form{
+    margin-top:30px; padding-top:30px; border-top:1px solid rgba(159,178,176,0.15);
+    display:none;
+  }
+  .book-form.show{display:block; animation:fadeUp .5s ease both;}
+  .book-form .picked{font-size:13px; color:var(--teal); margin-bottom:18px; font-weight:600;}
+  .book-form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .book-form input{
+    width:100%; padding:13px 14px; border-radius:6px; border:1px solid rgba(159,178,176,0.25);
+    background:var(--night); color:var(--pearl); font-family:'Manrope'; font-size:14px;
+  }
+  .book-form input:focus{outline:none; border-color:var(--teal);}
+  .book-confirm-msg{
+    display:none; text-align:center; padding:26px; border:1px solid rgba(63,224,200,0.35); border-radius:8px;
+    background:rgba(63,224,200,0.06); margin-top:20px;
+  }
+  .book-confirm-msg.show{display:block; animation:fadeUp .5s ease both;}
+  .book-confirm-msg h3{font-size:20px; color:var(--teal); margin-bottom:8px;}
+  .book-confirm-msg p{font-size:13px; color:var(--text-dim);}
+  .booking-footnote{text-align:center; margin-top:24px; font-size:12px; color:var(--text-dim); font-style:italic;}
+
+  /* Testimonial */
+  .testi{max-width:720px; margin:0 auto; text-align:center;}
+  .testi .stars-row{color:var(--gold); font-size:16px; letter-spacing:4px; margin-bottom:26px;}
+  .testi blockquote{font-family:'Fraunces'; font-size:clamp(20px,2.6vw,27px); font-weight:500; line-height:1.6; font-style:italic;}
+  .testi cite{display:block; margin-top:22px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--text-dim); font-style:normal;}
+
+  /* Location */
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid rgba(63,224,200,0.2); border-radius:var(--radius); overflow:hidden;}
+  .loc-info{padding:56px; background:var(--surface);}
+  .loc-info h3{font-size:28px; margin-bottom:26px;}
+  .loc-row{display:flex; gap:16px; margin-bottom:22px; font-size:14px; color:var(--text-dim); line-height:1.7;}
+  .loc-row b{display:block; color:var(--pearl); font-weight:600; margin-bottom:2px;}
+  .loc-map{
+    position:relative; overflow:hidden; min-height:340px;
+    background:
+      repeating-linear-gradient(0deg, rgba(63,224,200,0.05) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(63,224,200,0.05) 0 1px, transparent 1px 40px),
+      radial-gradient(circle at 60% 40%, rgba(63,224,200,0.18), transparent 55%), var(--night);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pin{width:16px; height:16px; border-radius:50% 50% 50% 0; background:var(--teal); transform:rotate(-45deg); box-shadow:0 0 0 10px rgba(63,224,200,0.15); animation:pinpulse 2.2s ease-in-out infinite;}
+  @keyframes pinpulse{ 0%,100%{box-shadow:0 0 0 10px rgba(63,224,200,0.15);} 50%{box-shadow:0 0 0 16px rgba(63,224,200,0.05);} }
+
+  /* Final CTA */
+  .final-cta{position:relative; padding:130px 0; text-align:center; overflow:hidden;}
+  .final-cta .aura{opacity:0.35;}
+  .final-cta-inner{position:relative; z-index:2;}
+  .final-cta h2{font-size:clamp(34px,5.5vw,58px); margin-bottom:20px;}
+  .final-cta p{color:var(--text-dim); margin-bottom:36px;}
+
+  footer{
+    position:relative; z-index:2; border-top:1px solid rgba(63,224,200,0.15); padding:40px 26px; text-align:center;
+    color:var(--text-dim); font-size:12px; letter-spacing:1px; background:var(--night);
+  }
+  footer .brand{justify-content:center; margin-bottom:10px; font-size:19px;}
+
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .doc-card{grid-template-columns:1fr; text-align:center;}
+    .doc-info .eyebrow{justify-content:center;}
+    .loc-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr;}
+    .trust-row{gap:24px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="topbar" id="topbar">
+    <div class="brand"><span class="dot"></span>DANTTA</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#clinic">Clinic</a>
+      <a href="#booking">Book Slot</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#booking" class="reserve-btn">Book Appointment</a>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#doctor">Doctor</a>
+    <a href="#clinic">Clinic</a>
+    <a href="#booking">Book Slot</a>
+    <a href="#visit">Visit</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-photo"></div>
+      <div class="aura a1"></div>
+      <div class="aura a2"></div>
+      <div class="aura a3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-icon">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 10c-6 0-9 4-13 4-4 0-7-3-9 1-2 4 0 9 1 14 1 6 3 16 8 21 3 3 5-3 6-8 1-4 2-7 7-7s6 3 7 7c1 5 3 11 6 8 5-5 7-15 8-21 1-5 3-10 1-14-2-4-5-1-9-1-4 0-7-4-13-4z"/>
+        </svg>
+      </div>
+      <div class="eyebrow">Multi-Speciality Dental Clinic · Bokaro Steel City</div>
+      <h1>Your Smile,<br><em>Elevated.</em></h1>
+      <p class="hero-sub">Advanced dental care built around your comfort — from routine check-ups to complete smile transformations, delivered with precision and genuine warmth.</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-solid">Book Appointment</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><b>12+</b><span>Years of Practice</span></div>
+        <div class="trust-item"><b>4.3★</b><span>Patient Rating</span></div>
+        <div class="trust-item"><b>Multi</b><span>Speciality Care</span></div>
+        <div class="trust-item"><b>7</b><span>Days Consultation*</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>General Dentistry</span><em>✦</em><span>Root Canal Treatment</span><em>✦</em><span>Cosmetic &amp; Smile Design</span><em>✦</em><span>Dental Implants</span><em>✦</em><span>Orthodontics</span><em>✦</em><span>Pediatric Dentistry</span><em>✦</em>
+      <span>General Dentistry</span><em>✦</em><span>Root Canal Treatment</span><em>✦</em><span>Cosmetic &amp; Smile Design</span><em>✦</em><span>Dental Implants</span><em>✦</em><span>Orthodontics</span><em>✦</em><span>Pediatric Dentistry</span><em>✦</em>
+    </div>
+  </div>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-visual reveal">
+        <img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?fm=jpg&q=80&w=1600&auto=format&fit=crop" alt="Interior of the Dantta dental treatment room" loading="lazy">
+        <div class="about-stat-float"><b>12+</b><span>Years</span></div>
+        <div class="about-badge">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#CDA855" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10c-6 0-9 4-13 4-4 0-7-3-9 1-2 4 0 9 1 14 1 6 3 16 8 21 3 3 5-3 6-8 1-4 2-7 7-7s6 3 7 7c1 5 3 11 6 8 5-5 7-15 8-21 1-5 3-10 1-14-2-4-5-1-9-1-4 0-7-4-13-4z"/>
+          </svg>
+          <div><b>Dantta</b><span>Cooperative Colony, Bokaro</span></div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow">About Dantta</div>
+        <h2>Care Built Around<br>You, Entirely.</h2>
+        <p>Dantta is a multi-speciality dental clinic in Cooperative Colony, Bokaro Steel City — built on the belief that great dentistry is about more than treatment. It's about your potential, your comfort, your health and your individuality.</p>
+        <p>From first consultation to aftercare, every visit is guided by that same principle: state-of-the-art infrastructure paired with a team that genuinely listens.</p>
+        <div class="about-stats">
+          <div class="about-stat"><b>12+</b><span>Years Experience</span></div>
+          <div class="about-stat"><b>1</b><span>Specialist-Led Clinic</span></div>
+          <div class="about-stat"><b>A+</b><span>Patient Comfort Focus</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Treatments</div>
+        <h2>Our Services</h2>
+        <p>A full spectrum of dental care under one roof — from preventive check-ups to complete smile makeovers.</p>
+      </div>
+      <div class="services-grid reveal-stagger reveal">
+        <div class="svc-item">
+          <div class="svc-badge">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 12c-5 0-8 3-11 3-3 0-6-2-8 1-2 3 0 7 1 11 1 5 3 13 7 17 2 2 4-2 5-6 1-3 2-6 6-6s5 3 6 6c1 4 3 8 5 6 4-4 6-12 7-17 1-4 3-8 1-11-2-3-5-1-8-1-3 0-6-3-11-3z"/>
+            </svg>
+          </div>
+          <div class="svc-text"><h3>General Dentistry</h3><p>Routine check-ups, cleanings and fillings to keep your everyday oral health on track.</p></div>
+        </div>
+        <div class="svc-item">
+          <div class="svc-badge">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 8v14M24 26h16l-3 24-5 6-5-6-3-24z"/>
+              <path d="M26 34h12M27 40h10" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="svc-text"><h3>Root Canal Treatment</h3><p>Precise, comfort-first endodontic care to save and restore compromised teeth.</p></div>
+        </div>
+        <div class="svc-item">
+          <div class="svc-badge">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 30c6 8 16 12 22 12s16-4 22-12"/>
+              <path d="M14 30c4-3 6-4 6-8M50 30c-4-3-6-4-6-8" opacity="0.5"/>
+              <circle cx="24" cy="26" r="1.6" fill="#3FE0C8" stroke="none"/>
+              <circle cx="32" cy="24" r="1.6" fill="#3FE0C8" stroke="none"/>
+              <circle cx="40" cy="26" r="1.6" fill="#3FE0C8" stroke="none"/>
+            </svg>
+          </div>
+          <div class="svc-text"><h3>Cosmetic &amp; Smile Design</h3><p>Veneers, whitening and shaping treatments tailored to your ideal smile.</p></div>
+        </div>
+        <div class="svc-item">
+          <div class="svc-badge">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 8v10"/>
+              <path d="M22 18h20l-2 8h-16z"/>
+              <path d="M26 26v20a6 6 0 0 0 12 0V26" opacity="0.7"/>
+              <path d="M26 34h12M26 40h12" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="svc-text"><h3>Dental Implants</h3><p>Long-term, natural-feeling tooth replacement built to modern precision standards.</p></div>
+        </div>
+        <div class="svc-item">
+          <div class="svc-badge">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 20h36M14 20v6a4 4 0 0 0 4 4h4M50 20v6a4 4 0 0 1-4 4h-4M22 30v8a4 4 0 0 0 4 4h1M42 30v8a4 4 0 0 1-4 4h-1"/>
+              <circle cx="27" cy="42" r="2" fill="#3FE0C8" stroke="none"/>
+              <circle cx="37" cy="42" r="2" fill="#3FE0C8" stroke="none"/>
+            </svg>
+          </div>
+          <div class="svc-text"><h3>Orthodontics</h3><p>Braces and aligners that gradually guide teeth into confident, lasting alignment.</p></div>
+        </div>
+        <div class="svc-item">
+          <div class="svc-badge">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="24" r="10"/>
+              <path d="M24 28c-2 4-2 8 0 12M40 28c2 4 2 8 0 12" opacity="0.6"/>
+              <circle cx="28" cy="22" r="1.4" fill="#3FE0C8" stroke="none"/>
+              <circle cx="36" cy="22" r="1.4" fill="#3FE0C8" stroke="none"/>
+              <path d="M28 27c2 2 6 2 8 0" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="svc-text"><h3>Pediatric Dentistry</h3><p>Gentle, patient-friendly dental care designed especially for younger smiles.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="doctor">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Meet Your Dentist</div>
+        <h2>Led By Experience</h2>
+      </div>
+      <div class="doc-card reveal">
+        <div class="doc-avatar">KB</div>
+        <div class="doc-info">
+          <div class="eyebrow">Lead Dentist</div>
+          <h3>Dr. Kunal Banerjee</h3>
+          <div class="cred">BDS · Post Graduate Diploma in Hospital Administration · 12+ Years Experience</div>
+          <p>Dr. Banerjee leads care at Dantta with a philosophy centred on comfort as much as clinical precision — helping patients feel at ease from the first consultation through to treatment and aftercare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2>Your Visit, Simplified</h2>
+      </div>
+      <div class="process-grid reveal-stagger reveal">
+        <div class="process-step">
+          <div class="num">1</div>
+          <h3>Book a Slot</h3>
+          <p>Call ahead or walk in — appointments are seen promptly, six days a week.</p>
+        </div>
+        <div class="process-step">
+          <div class="num">2</div>
+          <h3>Consultation</h3>
+          <p>A thorough assessment of your dental health and what you're looking to achieve.</p>
+        </div>
+        <div class="process-step">
+          <div class="num">3</div>
+          <h3>Personalised Plan</h3>
+          <p>A treatment plan built around your needs, timeline and comfort.</p>
+        </div>
+        <div class="process-step">
+          <div class="num">4</div>
+          <h3>Treatment &amp; Aftercare</h3>
+          <p>Precise treatment followed by clear aftercare guidance for lasting results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clinic">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Inside Dantta</div>
+        <h2>A Clinic Built For Comfort</h2>
+        <p>Modern equipment, a sterile environment and a calm setting — designed around what makes a dental visit easy.</p>
+      </div>
+      <div class="clinic-gallery reveal-stagger reveal">
+        <div class="clinic-tile photo-tile">
+          <img src="https://images.unsplash.com/photo-1643660527098-559f89e45a92?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Modern dental treatment chair and monitor" loading="lazy">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 44V26a4 4 0 0 1 4-4h4V14h16v8h4a4 4 0 0 1 4 4v18"/>
+            <path d="M12 44h40M20 44v6M44 44v6" opacity="0.6"/>
+            <circle cx="32" cy="22" r="2" fill="#3FE0C8" stroke="none"/>
+          </svg>
+          <span>Modern Equipment</span>
+        </div>
+        <div class="clinic-tile icon-tile">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#CDA855" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8 12 16v14c0 12 8 20 20 26 12-6 20-14 20-26V16z"/>
+            <path d="M24 32l6 6 10-12" opacity="0.8"/>
+          </svg>
+          <span>Sterile &amp; Safe</span>
+        </div>
+        <div class="clinic-tile photo-tile">
+          <img src="https://images.unsplash.com/photo-1722586663955-2f96a4c1f255?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Comfortable dental chair under soft clinic lighting" loading="lazy">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#3FE0C8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 40V24a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v16"/>
+            <path d="M10 40h44v6a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z"/>
+            <path d="M18 40v-8a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v8" opacity="0.6"/>
+          </svg>
+          <span>Comfort-First Chairs</span>
+        </div>
+        <div class="clinic-tile icon-tile">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#CDA855" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="22" r="8"/>
+            <path d="M10 50c0-8 6-14 14-14s14 6 14 14"/>
+            <path d="M42 26l4 4 8-8" opacity="0.8"/>
+          </svg>
+          <span>Patient-First Care</span>
+        </div>
+      </div>
+      <p class="gallery-note">Photos above are free-license stock photography (Unsplash) of a similar modern dental setup, not Dantta's own premises — send us real clinic photos any time and we'll swap these in.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="booking">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Appointments</div>
+        <h2>Book Your Slot</h2>
+        <p>Pick a day and an open time below — availability updates as slots are taken.</p>
+      </div>
+      <div class="book-panel reveal">
+        <div class="date-tabs" id="dateTabs"></div>
+        <div class="slot-grid" id="slotGrid"></div>
+        <div class="closed-note" id="closedNote" style="display:none;">Dantta is closed on Sundays. Please pick another day.</div>
+        <div class="slot-legend">
+          <span><span class="legend-dot free"></span>Available</span>
+          <span><span class="legend-dot taken"></span>Booked</span>
+        </div>
+        <div class="book-form" id="bookForm">
+          <div class="picked" id="pickedLabel"></div>
+          <div class="book-form-row">
+            <input type="text" id="bfName" placeholder="Your name">
+            <input type="tel" id="bfPhone" placeholder="Phone number">
+          </div>
+          <button class="btn btn-solid" id="bfConfirm" style="width:100%; justify-content:center;">Confirm Slot</button>
+        </div>
+        <div class="book-confirm-msg" id="bookConfirmMsg">
+          <h3>Slot Reserved</h3>
+          <p id="confirmDetail"></p>
+          <p style="margin-top:10px;">Our team will call to confirm your appointment.</p>
+        </div>
+        <p class="booking-footnote">This reserves your preferred time in this browser. For a guaranteed booking, call the clinic directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testi-wrap">
+    <div class="wrap testi reveal">
+      <div class="stars-row">★★★★☆</div>
+      <blockquote>"Coordinating staff and a team that made the whole experience easy, start to finish — the kind of visit that puts you at ease before you've even sat in the chair."</blockquote>
+      <cite>— As shared by patients online</cite>
+    </div>
+  </section>
+
+  <section class="section alt" id="visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Find Us</div>
+        <h2>Visit the Clinic</h2>
+      </div>
+      <div class="loc-grid reveal">
+        <div class="loc-info">
+          <h3>Dantta Dental Clinic</h3>
+          <div class="loc-row">📍 <span><b>Address</b>Plot 129, Cooperative Colony Road, Cooperative Colony, Bokaro Steel City, Jharkhand 827001</span></div>
+          <div class="loc-row">🕑 <span><b>Hours</b>Monday – Saturday · 10:30 AM – 8:00 PM</span></div>
+          <div class="loc-row">💳 <span><b>Consultation</b>₹300 at clinic</span></div>
+          <div class="loc-row">📞 <span><b>Phone</b>Add your clinic number here</span></div>
+          <div class="hero-cta" style="justify-content:flex-start; margin-top:30px;">
+            <a href="https://www.google.com/maps/place/Dantta/@23.6501316,86.0570591,13z/data=!4m7!3m6!1s0x39f4235d28fc7b13:0xd156574c9b44d0ef!8m2!3d23.6501316!4d86.1332768" target="_blank" class="btn btn-outline">Get Directions</a>
+          </div>
+        </div>
+        <div class="loc-map"><div class="pin"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="aura a1" style="top:-100px;left:-80px;"></div>
+    <div class="aura a2" style="bottom:-100px;right:-80px;"></div>
+    <div class="wrap final-cta-inner reveal">
+      <div class="eyebrow" style="justify-content:center;">Book Your Visit</div>
+      <h2>A Healthier Smile<br>Starts Today.</h2>
+      <p>Slots are seen promptly, Monday through Saturday.</p>
+      <a href="#booking" class="btn btn-solid">Book Appointment</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand" style="display:flex;"><span class="dot"></span>DANTTA</div>
+    Plot 129, Cooperative Colony Road, Bokaro Steel City, Jharkhand 827001
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    window.addEventListener('scroll', ()=>{
+      topbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    navToggle.addEventListener('click', ()=>{
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+    });
+
+    const sparkBox = document.getElementById('sparkles');
+    const sparkCount = 24;
+    for(let i=0;i<sparkCount;i++){
+      const e = document.createElement('div');
+      e.className = 'spark';
+      const size = 3 + Math.random()*5;
+      e.style.width = size+'px';
+      e.style.height = size+'px';
+      e.style.left = Math.random()*100+'%';
+      e.style.setProperty('--drift', (Math.random()*60-30)+'px');
+      const duration = 11 + Math.random()*14;
+      e.style.animationDuration = duration+'s';
+      e.style.animationDelay = (Math.random()*duration)+'s';
+      sparkBox.appendChild(e);
+    }
+
+    /* ---------- Booking system (demo: browser-local availability) ---------- */
+    const SLOT_TIMES = ['10:30','11:15','12:00','12:45','13:30','14:15','15:00','15:45','16:30','17:15','18:00','18:45','19:15'];
+    const dateTabsEl = document.getElementById('dateTabs');
+    const slotGridEl = document.getElementById('slotGrid');
+    const closedNoteEl = document.getElementById('closedNote');
+    const bookFormEl = document.getElementById('bookForm');
+    const pickedLabelEl = document.getElementById('pickedLabel');
+    const confirmMsgEl = document.getElementById('bookConfirmMsg');
+    const confirmDetailEl = document.getElementById('confirmDetail');
+
+    const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const today = new Date();
+    const dates = [];
+    for(let i=0;i<7;i++){
+      const d = new Date(today);
+      d.setDate(today.getDate()+i);
+      dates.push(d);
+    }
+    let selectedDateKey = null;
+    let selectedSlot = null;
+
+    function dateKey(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+
+    // simple deterministic hash so the same date+slot always shows the same demo availability
+    function hash(str){
+      let h = 0;
+      for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+      return h;
+    }
+
+    function getBookings(){
+      try{ return JSON.parse(localStorage.getItem('dantta_bookings') || '{}'); }
+      catch(e){ return {}; }
+    }
+    function saveBooking(key, data){
+      const b = getBookings();
+      b[key] = data;
+      localStorage.setItem('dantta_bookings', JSON.stringify(b));
+    }
+    function isBooked(dKey, time){
+      const bookings = getBookings();
+      const key = dKey+'_'+time;
+      if(bookings[key]) return true;
+      // deterministic demo fill so the grid looks like a real, partially-booked day
+      return hash(key) % 10 < 3;
+    }
+
+    function renderTabs(){
+      dateTabsEl.innerHTML = '';
+      dates.forEach((d, idx)=>{
+        const key = dateKey(d);
+        const tab = document.createElement('div');
+        tab.className = 'date-tab' + (idx===0 ? ' active' : '');
+        tab.innerHTML = '<div class="dow">'+(idx===0?'Today':DOW[d.getDay()])+'</div><div class="dnum">'+d.getDate()+'</div>';
+        tab.addEventListener('click', ()=>{
+          document.querySelectorAll('.date-tab').forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          selectedDateKey = key;
+          renderSlots(d);
+        });
+        dateTabsEl.appendChild(tab);
+      });
+      selectedDateKey = dateKey(dates[0]);
+      renderSlots(dates[0]);
+    }
+
+    function renderSlots(d){
+      bookFormEl.classList.remove('show');
+      confirmMsgEl.classList.remove('show');
+      selectedSlot = null;
+      const dKey = dateKey(d);
+      if(d.getDay() === 0){ // Sunday closed
+        slotGridEl.style.display = 'none';
+        closedNoteEl.style.display = 'block';
+        return;
+      }
+      slotGridEl.style.display = 'grid';
+      closedNoteEl.style.display = 'none';
+      slotGridEl.innerHTML = '';
+      SLOT_TIMES.forEach(time=>{
+        const btn = document.createElement('div');
+        const booked = isBooked(dKey, time);
+        btn.className = 'slot-btn' + (booked ? ' booked' : '');
+        btn.textContent = time;
+        if(!booked){
+          btn.addEventListener('click', ()=>{
+            document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedSlot = time;
+            const dow = DOW[d.getDay()];
+            pickedLabelEl.textContent = 'Selected: '+dow+' '+d.getDate()+' at '+time;
+            bookFormEl.classList.add('show');
+            confirmMsgEl.classList.remove('show');
+          });
+        }
+        slotGridEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('bfConfirm').addEventListener('click', ()=>{
+      if(!selectedSlot){ return; }
+      const nameEl = document.getElementById('bfName');
+      const phoneEl = document.getElementById('bfPhone');
+      if(!nameEl.value.trim() || !phoneEl.value.trim()){
+        nameEl.style.borderColor = nameEl.value.trim() ? 'rgba(159,178,176,0.25)' : '#e05a5a';
+        phoneEl.style.borderColor = phoneEl.value.trim() ? 'rgba(159,178,176,0.25)' : '#e05a5a';
+        return;
+      }
+      const key = selectedDateKey+'_'+selectedSlot;
+      saveBooking(key, {name:nameEl.value.trim(), phone:phoneEl.value.trim()});
+      confirmDetailEl.textContent = pickedLabelEl.textContent.replace('Selected:', 'Reserved for '+nameEl.value.trim()+' —');
+      bookFormEl.classList.remove('show');
+      confirmMsgEl.classList.add('show');
+      const activeDate = dates.find(d => dateKey(d) === selectedDateKey);
+      renderSlots(activeDate);
+      confirmMsgEl.classList.add('show');
+      nameEl.value = ''; phoneEl.value = '';
+    });
+
+    renderTabs();
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+    revealEls.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
